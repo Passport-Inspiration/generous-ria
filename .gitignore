@@ -1,0 +1,7 @@
+# The repository is PUBLIC. Everything is left out unless it is listed here.
+*
+!.gitignore
+!index.html
+!content.js
+!assets/
+!assets/logo-mark.svg

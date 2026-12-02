@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Generous RIA Live | Wednesdays at noon ET on LinkedIn</title>
+<meta name="description" content="A weekly LinkedIn Live for leaders of independent advisory firms and the people who work with them: culture, clients and the modern firm. Hosted by Bob DePasquale, The Generosity Guy.">
+<meta property="og:title" content="The Generous RIA Live">
+<meta property="og:description" content="Culture, clients and the modern advisory firm. Live on LinkedIn, Wednesdays at noon ET.">
+<meta property="og:type" content="website">
+<!-- Keeps search engines away until the site is launched. Remove this line at launch. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<style>
+:root {
+  --bg: #FAF5EC; --bg2: #F1E8D8; --card: #FFFFFF; --panel: #14213D; --ink: #16233B; --muted: #5B6578; --line: #E2D7C3;
+  --on-panel: #FFFFFF; --muted-on-panel: #C9D2E3; --accent: #D92B2B; --accent-ink: #FFFFFF; --accent-text: #B52020;
+  --blue: #3D6BEA; --blue-text: #2F56C4;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: -apple-system, 'Segoe UI', Calibri, Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1730; --bg2: #121D3B; --card: #172447; --panel: #1B2B52; --ink: #F1ECE1; --muted: #AEB8CE; --line: #2A3A62;
+    --accent-text: #FF8A8A; --blue: #7C9BFF; --blue-text: #9DB5FF;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 13px; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 600; color: var(--blue-text); }
+.band { padding-block: 64px; }
+.band.alt { background: var(--bg2); }
+.band h2 { font-size: clamp(28px, 4vw, 40px); }
+.lede { color: var(--muted); max-width: 62ch; }
+.btn { display: inline-block; font: inherit; font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border-color: currentColor; background: transparent; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 20px; text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+
+.hero { padding-block: 40px 72px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 68px); margin-top: 14px; }
+.hero h1 em { font-style: italic; color: var(--accent-text); }
+.hero .lede { font-size: 20px; margin-top: 20px; color: var(--ink); opacity: 0.86; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.byline { margin-top: 22px; font-size: 14px; color: var(--muted); }
+.next { background: var(--panel); color: var(--on-panel); border-radius: 18px; padding: 30px; }
+.next .eyebrow { color: var(--muted-on-panel); }
+.next .when { font-family: var(--font-display); font-size: 40px; font-weight: 700; margin-top: 10px; line-height: 1.05; }
+.next .when small { display: block; font-family: var(--font-body); font-size: 15px; font-weight: 500; color: var(--muted-on-panel); margin-top: 6px; }
+.next h3 { font-size: 22px; margin-top: 22px; }
+.next p { color: var(--muted-on-panel); margin-top: 10px; font-size: 16px; }
+.next .btn { margin-top: 22px; }
+
+.segs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 32px; }
+.seg { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.seg h3 { font-size: 20px; }
+.seg p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.seg i { display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--blue); margin-bottom: 16px; }
+.seg:nth-child(odd) i { background: var(--accent); }
+
+.eps { margin-top: 28px; border-top: 1px solid var(--line); }
+.ep { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.ep .d { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.1; }
+.ep .d span { display: block; font-family: var(--font-body); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.ep h3 { font-size: 19px; }
+.ep p { color: var(--muted); font-size: 15px; margin-top: 3px; }
+.tag { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; text-decoration: none; }
+.tag.live { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ep.break h3 { color: var(--muted); font-weight: 400; font-style: italic; }
+.note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+.note a { color: var(--blue-text); }
+
+.clips, .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 30px; }
+.clip { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); text-decoration: none; }
+.clip .frame { aspect-ratio: 16 / 9; background: var(--panel); display: grid; place-items: center; }
+.clip .frame::after { content: ""; border-left: 22px solid var(--on-panel); border-top: 13px solid transparent; border-bottom: 13px solid transparent; margin-left: 6px; opacity: 0.85; }
+.clip p { padding: 14px 16px 16px; font-size: 15px; color: var(--muted); }
+.clip b { color: var(--ink); display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 2px; }
+.quote { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+.quote p { font-family: var(--font-display); font-size: 21px; line-height: 1.35; }
+.quote cite { display: block; margin-top: 16px; font-style: normal; font-size: 14px; color: var(--muted); }
+
+.guests { background: var(--panel); color: var(--on-panel); }
+.guests .eyebrow, .guests .lede { color: var(--muted-on-panel); }
+.fit { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.fit li { font-size: 14px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 5px 13px; color: var(--muted-on-panel); }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 34px; }
+.door { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.door h3 { font-size: 22px; }
+.door p { color: var(--muted-on-panel); font-size: 15px; flex: 1; }
+.door .btn { align-self: flex-start; }
+.door .btn.ghost { color: var(--on-panel); }
+
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 30px; }
+.link { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; text-decoration: none; }
+.link:hover { border-color: var(--blue); }
+.link h3 { font-size: 19px; }
+.link p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+.link.soon { opacity: 0.6; }
+.sub-box { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+.sub-box h3 { font-size: 26px; }
+.sub-box p { color: var(--muted); margin-top: 8px; font-size: 16px; max-width: 52ch; }
+
+.speak { text-align: center; }
+.speak p { margin: 12px auto 22px; max-width: 54ch; color: var(--muted); }
+
+footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 24px 48px; }
+  .sub-box { grid-template-columns: minmax(0, 1fr); }
+  .band { padding-block: 48px; }
+  .ep { grid-template-columns: 72px minmax(0, 1fr); }
+  .ep .tag { grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .link { transition: transform 0.15s ease, border-color 0.15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="The Generous RIA home"><img src="assets/logo-mark.svg" alt="">The Generous RIA</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#format">The show</a></li>
+    <li><a href="#upcoming">Upcoming</a></li>
+    <li><a href="#guests">Be a guest</a></li>
+    <li><a href="#keepup">Keep up</a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">Live on LinkedIn &middot; Wednesdays at noon ET</p>
+      <h1>The Generous RIA <em>Live</em></h1>
+      <p class="lede">A weekly conversation for leaders of independent advisory firms and the people who work with them, about culture, clients and the modern firm.</p>
+      <div class="cta-row">
+        <a class="btn primary" id="hero-register" href="#" hidden></a>
+        <a class="btn ghost" data-link="fridayEmail" href="#">Get the Friday email</a>
+      </div>
+      <p class="byline">Hosted by Bob DePasquale, The Generosity Guy &middot; Powered by OmegaFP</p>
+    </div>
+    <aside class="next" id="next" aria-label="Next episode"></aside>
+  </section>
+
+  <section class="band alt" id="format">
+    <div class="wrap">
+      <p class="eyebrow">The format</p>
+      <h2>About thirty minutes, four parts</h2>
+      <p class="lede" style="margin-top:14px">Short enough to fit the middle of a Wednesday, specific enough to use the same afternoon.</p>
+      <div class="segs">
+        <div class="seg"><i></i><h3>The Generosity Report</h3><p>One headline, seen through a culture lens.</p></div>
+        <div class="seg"><i></i><h3>Time Given Back</h3><p>A practical look at giving time back to your team. Powered by OmegaFP.</p></div>
+        <div class="seg"><i></i><h3>Live Q&amp;A</h3><p>Ask your question in the comments.</p></div>
+        <div class="seg"><i></i><h3>The Generous Act</h3><p>One challenge for your firm to try this week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="upcoming">
+    <div class="wrap">
+      <p class="eyebrow">Calendar</p>
+      <h2>Upcoming Wednesdays</h2>
+      <div class="eps" id="eps"></div>
+      <p class="note">Guests are listed here once they confirm. <a data-link="calendar" href="#">Add the show calendar to yours</a></p>
+    </div>
+  </section>
+
+  <section class="band alt" id="highlights" hidden>
+    <div class="wrap">
+      <div id="clips-wrap" hidden>
+        <p class="eyebrow">Highlights</p>
+        <h2>The moments worth sharing</h2>
+        <div class="clips" id="clips"></div>
+      </div>
+      <div id="quotes-wrap" hidden>
+        <p class="eyebrow">What guests say</p>
+        <h2>In their words</h2>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band guests" id="guests">
+    <div class="wrap">
+      <p class="eyebrow">Join the conversation</p>
+      <h2>Come talk with us</h2>
+      <p class="lede" style="margin-top:14px">We talk with the people who shape how advisory firms run and how their teams feel.</p>
+      <ul class="fit" aria-label="Who we talk with">
+        <li>Firm owners</li><li>COOs and operations leads</li><li>Culture, HR and talent leaders</li><li>Consultants</li><li>Conference and study-group organizers</li>
+      </ul>
+      <div class="doors" id="doors">
+        <div class="door" data-needs="scheduler">
+          <h3>You were invited</h3>
+          <p>Pick a Wednesday that works, as far ahead as you like. Your confirmation has a short form to fill in.</p>
+          <a class="btn primary" data-link="scheduler" href="#">Pick your Wednesday</a>
+        </div>
+        <div class="door" data-needs="interestForm">
+          <h3>You'd like to join us</h3>
+          <p>Tell us a little about you and what you'd like to talk about. Bob reads every note and replies personally.</p>
+          <a class="btn ghost" data-link="interestForm" href="#">Start a conversation</a>
+        </div>
+        <div class="door" data-needs="suggestForm">
+          <h3>Someone should be here</h3>
+          <p>Know a leader with a story our audience would learn from? Send us their name.</p>
+          <a class="btn ghost" data-link="suggestForm" href="#">Suggest a guest</a>
+        </div>
+      </div>
+      <p class="lede" id="doors-empty" hidden style="margin-top:30px">Guest conversations open soon. Join the Friday email below to hear first.</p>
+    </div>
+  </section>
+
+  <section class="band" id="keepup">
+    <div class="wrap">
+      <p class="eyebrow">Keep up</p>
+      <h2>Watch, read, subscribe</h2>
+      <div class="links">
+        <a class="link" data-link="youtube" href="#"><h3>Replays on YouTube</h3><p>Every episode, after it airs.</p></a>
+        <a class="link" data-link="showNotes" href="#"><h3>Show notes</h3><p>Takeaways, links and the week's Generous Act.</p></a>
+        <a class="link" data-link="liNewsletter" href="#"><h3>The Generous RIA newsletter</h3><p>The recap and next week's link, on LinkedIn.</p></a>
+        <div class="link soon"><h3>Podcast feeds</h3><p>Coming. Apple Podcasts and Spotify.</p></div>
+      </div>
+      <div class="sub-box" id="subscribe" data-needs="fridayEmail">
+        <div>
+          <h3>The Friday email from Bob</h3>
+          <p>Two ideas on generosity and two on growth, every Friday.</p>
+        </div>
+        <a class="btn primary" data-link="fridayEmail" href="#">Get the Friday email</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt speak" id="speak" data-needs="booking">
+    <div class="wrap">
+      <p class="eyebrow">Hosting an event?</p>
+      <h2>Book Bob to speak</h2>
+      <p>Bob speaks on generosity and workplace culture.</p>
+      <a class="btn primary" data-link="booking" href="#">See speaking and booking</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <p>The Generous RIA Live is hosted by Bob DePasquale, The Generosity Guy, and powered by OmegaFP.</p>
+    <p>Wednesdays at noon ET on LinkedIn Live</p>
+  </div>
+</footer>
+
+<noscript><p class="wrap" style="padding-block:24px">The Generous RIA Live: a weekly LinkedIn Live for leaders of independent advisory firms, Wednesdays at noon ET. Hosted by Bob DePasquale, The Generosity Guy. This page needs JavaScript to show the schedule.</p></noscript>
+
+<script src="content.js"></script>
+<script>
+(function () {
+  var S = window.SITE || {};
+  var L = S.links || {};
+
+  function safe(u) { return /^(https?:\/\/|mailto:)/i.test(u || '') ? u : ''; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+  function setLink(a, url) {
+    url = safe(url);
+    if (!url) { a.hidden = true; return false; }
+    a.href = url; a.hidden = false;
+    if (/^https?:/i.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    return true;
+  }
+
+  function fmtDate(raw) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw || '');
+    if (!m) { return { top: '', main: raw || '', long: raw || '' }; }
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    var wd = d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    var md = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    return { top: wd, main: md, long: wd + ', ' + md };
+  }
+
+  function renderNext(next) {
+    var box = document.getElementById('next');
+    var reg = document.getElementById('hero-register');
+    box.textContent = '';
+    if (next) {
+      var f = fmtDate(next.date);
+      box.appendChild(el('p', 'eyebrow', 'Next episode'));
+      var w = el('p', 'when', f.long || next.date);
+      w.appendChild(el('small', '', 'Noon ET · About 30 minutes · Free on LinkedIn Live'));
+      box.appendChild(w);
+      box.appendChild(el('h3', '', next.title));
+      if (next.blurb) { box.appendChild(el('p', '', next.blurb)); }
+      var url = safe(next.link) || safe(L.register);
+      if (url) {
+        var b = el('a', 'btn primary', 'Register on LinkedIn');
+        setLink(b, url);
+        box.appendChild(b);
+        reg.textContent = 'Register for ' + (f.main || 'the next episode');
+        setLink(reg, url);
+      }
+    } else {
+      box.appendChild(el('p', 'eyebrow', 'Coming soon'));
+      var w2 = el('p', 'when', 'Episode one');
+      w2.appendChild(el('small', '', 'Wednesdays at noon ET on LinkedIn Live'));
+      box.appendChild(w2);
+      box.appendChild(el('h3', '', 'We are lining up the first conversations'));
+      box.appendChild(el('p', '', 'The date is announced here and in the Friday email first.'));
+      var reg2 = safe(L.register);
+      if (reg2) {
+        var b2 = el('a', 'btn primary', 'Register on LinkedIn');
+        setLink(b2, reg2);
+        box.appendChild(b2);
+      } else {
+        var fe = el('a', 'btn primary', 'Get the Friday email');
+        if (setLink(fe, L.fridayEmail)) { box.appendChild(fe); }
+      }
+    }
+  }
+
+  function renderEpisodes(list) {
+    var wrap = document.getElementById('eps');
+    wrap.textContent = '';
+    var up = list.filter(function (e) { return e.status !== 'aired'; });
+    var past = list.filter(function (e) { return e.status === 'aired'; }).reverse();
+    var shown = up.concat(past);
+    if (!shown.length) {
+      var row = el('div', 'ep');
+      var dd = el('div', 'd', 'TBA');
+      dd.appendChild(el('span', '', 'Wed'));
+      dd.insertBefore(dd.lastChild, dd.firstChild);
+      row.appendChild(dd);
+      var mid = el('div');
+      mid.appendChild(el('h3', '', 'First episode date coming soon'));
+      mid.appendChild(el('p', '', 'Wednesdays at noon ET, once we go live.'));
+      row.appendChild(mid);
+      row.appendChild(el('span', 'tag', 'Soon'));
+      wrap.appendChild(row);
+      return;
+    }
+    shown.forEach(function (e) {
+      var f = fmtDate(e.date);
+      if (past.length && e === past[0] && up.length) {
+        var lab = el('p', 'eyebrow', 'Past episodes');
+        lab.style.margin = '28px 0 4px';
+        wrap.appendChild(lab);
+      }
+      var row = el('div', 'ep' + (e.status === 'break' ? ' break' : ''));
+      var d = el('div', 'd');
+      if (f.top && e.status !== 'break') { d.appendChild(el('span', '', f.top)); }
+      d.appendChild(document.createTextNode(f.main));
+      row.appendChild(d);
+      var mid = el('div');
+      mid.appendChild(el('h3', '', e.title || 'Guest to be announced'));
+      if (e.blurb) { mid.appendChild(el('p', '', e.blurb)); }
+      row.appendChild(mid);
+      var tag;
+      if (e.status === 'next') { tag = el('a', 'tag live', 'Register'); if (!setLink(tag, e.link || L.register)) { tag = el('span', 'tag live', 'Next'); } }
+      else if (e.status === 'aired') { tag = el('a', 'tag', 'Watch replay'); if (!setLink(tag, e.link)) { tag = el('span', 'tag', 'Aired'); } }
+      else if (e.status === 'break') { tag = el('span', 'tag', 'No show'); }
+      else { tag = el('span', 'tag', 'Soon'); }
+      row.appendChild(tag);
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderHighlights(clipList, quoteList) {
+    var clips = (clipList || []).filter(function (c) { return c && c.title; });
+    var quotes = (quoteList || []).filter(function (q) { return q && q.text; });
+    var cw = document.getElementById('clips');
+    cw.textContent = '';
+    document.getElementById('quotes').textContent = '';
+    clips.forEach(function (c) {
+      var a = el('a', 'clip');
+      a.appendChild(el('div', 'frame'));
+      var p = el('p');
+      p.appendChild(el('b', '', c.title));
+      p.appendChild(document.createTextNode(c.blurb || ''));
+      a.appendChild(p);
+      if (!setLink(a, c.link)) { a.hidden = false; a.removeAttribute('href'); }
+      cw.appendChild(a);
+    });
+    var qw = document.getElementById('quotes');
+    quotes.forEach(function (q) {
+      var f = el('figure', 'quote');
+      f.appendChild(el('p', '', '“' + q.text + '”'));
+      if (q.who) { f.appendChild(el('cite', '', q.who)); }
+      qw.appendChild(f);
+    });
+    document.getElementById('clips-wrap').hidden = !clips.length;
+    document.getElementById('quotes-wrap').hidden = !quotes.length;
+    document.getElementById('highlights').hidden = !(clips.length || quotes.length);
+  }
+
+  function parseCSV(text) {
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else { q = false; } }
+        else { cur += c; }
+      } else if (c === '"') { q = true; }
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') { i++; }
+        row.push(cur); cur = '';
+        if (row.some(function (x) { return x.trim() !== ''; })) { rows.push(row); }
+        row = [];
+      } else { cur += c; }
+    }
+    row.push(cur);
+    if (row.some(function (x) { return x.trim() !== ''; })) { rows.push(row); }
+    return rows;
+  }
+
+  function render(list) {
+    var next = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].status === 'next') { next = list[i]; break; } }
+    renderNext(next);
+    renderEpisodes(list);
+  }
+
+  document.querySelectorAll('[data-link]').forEach(function (a) { setLink(a, L[a.getAttribute('data-link')]); });
+  document.querySelectorAll('[data-needs]').forEach(function (b) { b.hidden = !safe(L[b.getAttribute('data-needs')]); });
+  document.getElementById('doors-empty').hidden = Array.prototype.some.call(document.querySelectorAll('#doors .door'), function (d) { return !d.hidden; });
+  document.querySelector('.note a').hidden = !safe(L.calendar);
+
+  var clips = S.highlights || [];
+  var quotes = S.quotes || [];
+  renderHighlights(clips, quotes);
+  render(S.episodes || []);
+
+  /* Optional published Google Sheet tabs (CSV). A tab that fails to load is ignored and the content.js list stays. */
+  var sheets = S.sheets || {};
+  function loadSheet(url, done) {
+    url = safe(url);
+    if (!url) { return; }
+    fetch(url).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+      .then(function (t) { var rows = parseCSV(t); if (rows.length > 1) { done(rows.slice(1)); } })
+      .catch(function () {});
+  }
+  loadSheet(sheets.episodes, function (rows) {
+    var list = rows.map(function (r) {
+      return { date: (r[0] || '').trim(), title: (r[1] || '').trim(), blurb: (r[2] || '').trim(), status: (r[3] || 'soon').trim().toLowerCase(), link: (r[4] || '').trim() };
+    }).filter(function (e) { return e.date || e.title; });
+    if (list.length) { render(list); }
+  });
+  loadSheet(sheets.highlights, function (rows) {
+    clips = rows.map(function (r) { return { title: (r[0] || '').trim(), blurb: (r[1] || '').trim(), link: (r[2] || '').trim() }; });
+    renderHighlights(clips, quotes);
+  });
+  loadSheet(sheets.quotes, function (rows) {
+    quotes = rows.map(function (r) { return { text: (r[0] || '').trim(), who: (r[1] || '').trim() }; });
+    renderHighlights(clips, quotes);
+  });
+})();
+</script>
+</body>
+</html>
