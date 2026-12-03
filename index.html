@@ -65,6 +65,13 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .next p { color: var(--muted-on-panel); margin-top: 10px; font-size: 16px; }
 .next .btn { margin-top: 22px; }
 
+.spot { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+.spot img { width: 220px; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); }
+.spot > div { flex: 1 1 280px; }
+.spot .role { margin-top: 6px; font-weight: 600; color: var(--blue-text); }
+.spot .bio { margin-top: 14px; white-space: pre-line; }
+.spot .btn { margin-top: 22px; }
+
 .segs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 32px; }
 .seg { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
 .seg h3 { font-size: 20px; }
@@ -149,38 +156,51 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
 <main id="top">
   <section class="wrap hero">
     <div>
-      <p class="eyebrow">Live on LinkedIn &middot; Wednesdays at noon ET</p>
-      <h1>The Generous RIA <em>Live</em></h1>
-      <p class="lede">A weekly conversation for leaders of independent advisory firms and the people who work with them, about culture, clients and the modern firm.</p>
+      <p class="eyebrow" data-t="top.eyebrow">Live on LinkedIn &middot; Wednesdays at noon ET</p>
+      <h1 id="headline">The Generous RIA <em>Live</em></h1>
+      <p class="lede" data-t="top.intro">A weekly conversation for leaders of independent advisory firms and the people who work with them, about culture, clients and the modern firm.</p>
       <div class="cta-row">
         <a class="btn primary" id="hero-register" href="#" hidden></a>
-        <a class="btn ghost" data-link="fridayEmail" href="#">Get the Friday email</a>
+        <a class="btn ghost" data-link="fridayEmail" data-t="email.button" href="#">Get the Friday email</a>
       </div>
-      <p class="byline">Hosted by Bob DePasquale, The Generosity Guy &middot; Powered by OmegaFP</p>
+      <p class="byline" data-t="top.byline">Hosted by Bob DePasquale, The Generosity Guy &middot; Powered by OmegaFP</p>
     </div>
     <aside class="next" id="next" aria-label="Next episode"></aside>
   </section>
 
+  <section class="band" id="guest" hidden>
+    <div class="wrap spot">
+      <img id="guest-photo" alt="" referrerpolicy="no-referrer" hidden>
+      <div>
+        <p class="eyebrow" data-t="guest.eyebrow">Meet the guest</p>
+        <h2 id="guest-name"></h2>
+        <p class="role" id="guest-role"></p>
+        <p class="bio" id="guest-bio"></p>
+        <a class="btn ghost" id="guest-link" data-t="guest.button" href="#" hidden>Connect with the guest</a>
+      </div>
+    </div>
+  </section>
+
   <section class="band alt" id="format">
     <div class="wrap">
-      <p class="eyebrow">The format</p>
-      <h2>About thirty minutes, four parts</h2>
-      <p class="lede" style="margin-top:14px">Short enough to fit the middle of a Wednesday, specific enough to use the same afternoon.</p>
+      <p class="eyebrow" data-t="format.eyebrow">The format</p>
+      <h2 data-t="format.heading">About thirty minutes, four parts</h2>
+      <p class="lede" style="margin-top:14px" data-t="format.intro">Short enough to fit the middle of a Wednesday, specific enough to use the same afternoon.</p>
       <div class="segs">
-        <div class="seg"><i></i><h3>The Generosity Report</h3><p>One headline, seen through a culture lens.</p></div>
-        <div class="seg"><i></i><h3>Time Given Back</h3><p>A practical look at giving time back to your team. Powered by OmegaFP.</p></div>
-        <div class="seg"><i></i><h3>Live Q&amp;A</h3><p>Ask your question in the comments.</p></div>
-        <div class="seg"><i></i><h3>The Generous Act</h3><p>One challenge for your firm to try this week.</p></div>
+        <div class="seg"><i></i><h3 data-t="format.1.title">The Generosity Report</h3><p data-t="format.1.text">One headline, seen through a culture lens.</p></div>
+        <div class="seg"><i></i><h3 data-t="format.2.title">Time Given Back</h3><p data-t="format.2.text">A practical look at giving time back to your team. Powered by OmegaFP.</p></div>
+        <div class="seg"><i></i><h3 data-t="format.3.title">Live Q&amp;A</h3><p data-t="format.3.text">Ask your question in the comments.</p></div>
+        <div class="seg"><i></i><h3 data-t="format.4.title">The Generous Act</h3><p data-t="format.4.text">One challenge for your firm to try this week.</p></div>
       </div>
     </div>
   </section>
 
   <section class="band" id="upcoming">
     <div class="wrap">
-      <p class="eyebrow">Calendar</p>
-      <h2>Upcoming Wednesdays</h2>
+      <p class="eyebrow" data-t="calendar.eyebrow">Calendar</p>
+      <h2 data-t="calendar.heading">Upcoming Wednesdays</h2>
       <div class="eps" id="eps"></div>
-      <p class="note">Guests are listed here once they confirm. <a data-link="calendar" href="#">Add the show calendar to yours</a></p>
+      <p class="note"><span data-t="calendar.note">Guests are listed here once they confirm.</span> <a data-link="calendar" href="#">Add the show calendar to yours</a></p>
     </div>
   </section>
 
@@ -188,12 +208,12 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     <div class="wrap">
       <div id="clips-wrap" hidden>
         <p class="eyebrow">Highlights</p>
-        <h2>The moments worth sharing</h2>
+        <h2 data-t="highlights.heading">The moments worth sharing</h2>
         <div class="clips" id="clips"></div>
       </div>
       <div id="quotes-wrap" hidden>
         <p class="eyebrow">What guests say</p>
-        <h2>In their words</h2>
+        <h2 data-t="quotes.heading">In their words</h2>
         <div class="quotes" id="quotes"></div>
       </div>
     </div>
@@ -201,67 +221,67 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
 
   <section class="band guests" id="guests">
     <div class="wrap">
-      <p class="eyebrow">Join the conversation</p>
-      <h2>Come talk with us</h2>
-      <p class="lede" style="margin-top:14px">We talk with the people who shape how advisory firms run and how their teams feel.</p>
-      <ul class="fit" aria-label="Who we talk with">
+      <p class="eyebrow" data-t="join.eyebrow">Join the conversation</p>
+      <h2 data-t="join.heading">Come talk with us</h2>
+      <p class="lede" style="margin-top:14px" data-t="join.intro">We talk with the people who shape how advisory firms run and how their teams feel.</p>
+      <ul class="fit" id="who" aria-label="Who we talk with">
         <li>Firm owners</li><li>COOs and operations leads</li><li>Culture, HR and talent leaders</li><li>Consultants</li><li>Conference and study-group organizers</li>
       </ul>
       <div class="doors" id="doors">
         <div class="door" data-needs="scheduler">
-          <h3>You were invited</h3>
-          <p>Pick a Wednesday that works, as far ahead as you like. Your confirmation has a short form to fill in.</p>
-          <a class="btn primary" data-link="scheduler" href="#">Pick your Wednesday</a>
+          <h3 data-t="join.1.title">You were invited</h3>
+          <p data-t="join.1.text">Pick a Wednesday that works, as far ahead as you like. Your confirmation has a short form to fill in.</p>
+          <a class="btn primary" data-link="scheduler" data-t="join.1.button" href="#">Pick your Wednesday</a>
         </div>
         <div class="door" data-needs="interestForm">
-          <h3>You'd like to join us</h3>
-          <p>Tell us a little about you and what you'd like to talk about. Bob reads every note and replies personally.</p>
-          <a class="btn ghost" data-link="interestForm" href="#">Start a conversation</a>
+          <h3 data-t="join.2.title">You'd like to join us</h3>
+          <p data-t="join.2.text">Tell us a little about you and what you'd like to talk about. Bob reads every note and replies personally.</p>
+          <a class="btn ghost" data-link="interestForm" data-t="join.2.button" href="#">Start a conversation</a>
         </div>
         <div class="door" data-needs="suggestForm">
-          <h3>Someone should be here</h3>
-          <p>Know a leader with a story our audience would learn from? Send us their name.</p>
-          <a class="btn ghost" data-link="suggestForm" href="#">Suggest a guest</a>
+          <h3 data-t="join.3.title">Someone should be here</h3>
+          <p data-t="join.3.text">Know a leader with a story our audience would learn from? Send us their name.</p>
+          <a class="btn ghost" data-link="suggestForm" data-t="join.3.button" href="#">Suggest a guest</a>
         </div>
       </div>
-      <p class="lede" id="doors-empty" hidden style="margin-top:30px">Guest conversations open soon. Join the Friday email below to hear first.</p>
+      <p class="lede" id="doors-empty" data-t="join.closed" hidden style="margin-top:30px">Guest conversations open soon. Join the Friday email below to hear first.</p>
     </div>
   </section>
 
   <section class="band" id="keepup">
     <div class="wrap">
-      <p class="eyebrow">Keep up</p>
-      <h2>Watch, read, subscribe</h2>
+      <p class="eyebrow" data-t="keepup.eyebrow">Keep up</p>
+      <h2 data-t="keepup.heading">Watch, read, subscribe</h2>
       <div class="links">
-        <a class="link" data-link="youtube" href="#"><h3>Replays on YouTube</h3><p>Every episode, after it airs.</p></a>
-        <a class="link" data-link="showNotes" href="#"><h3>Show notes</h3><p>Takeaways, links and the week's Generous Act.</p></a>
-        <a class="link" data-link="liNewsletter" href="#"><h3>The Generous RIA newsletter</h3><p>The recap and next week's link, on LinkedIn.</p></a>
-        <div class="link soon"><h3>Podcast feeds</h3><p>Coming. Apple Podcasts and Spotify.</p></div>
+        <a class="link" data-link="youtube" href="#"><h3 data-t="youtube.title">Replays on YouTube</h3><p data-t="youtube.text">Every episode, after it airs.</p></a>
+        <a class="link" data-link="showNotes" href="#"><h3 data-t="shownotes.title">Show notes</h3><p data-t="shownotes.text">Takeaways, links and the week's Generous Act.</p></a>
+        <a class="link" data-link="liNewsletter" href="#"><h3 data-t="newsletter.title">The Generous RIA newsletter</h3><p data-t="newsletter.text">The recap and next week's link, on LinkedIn.</p></a>
+        <a class="link soon" id="podcast"><h3 data-t="podcast.title">Podcast feeds</h3><p data-t="podcast.text">Coming. Apple Podcasts and Spotify.</p></a>
       </div>
       <div class="sub-box" id="subscribe" data-needs="fridayEmail">
         <div>
-          <h3>The Friday email from Bob</h3>
-          <p>Two ideas on generosity and two on growth, every Friday.</p>
+          <h3 data-t="email.title">The Friday email from Bob</h3>
+          <p data-t="email.text">Two ideas on generosity and two on growth, every Friday.</p>
         </div>
-        <a class="btn primary" data-link="fridayEmail" href="#">Get the Friday email</a>
+        <a class="btn primary" data-link="fridayEmail" data-t="email.button" href="#">Get the Friday email</a>
       </div>
     </div>
   </section>
 
   <section class="band alt speak" id="speak" data-needs="booking">
     <div class="wrap">
-      <p class="eyebrow">Hosting an event?</p>
-      <h2>Book Bob to speak</h2>
-      <p>Bob speaks on generosity and workplace culture.</p>
-      <a class="btn primary" data-link="booking" href="#">See speaking and booking</a>
+      <p class="eyebrow" data-t="speak.eyebrow">Hosting an event?</p>
+      <h2 data-t="speak.heading">Book Bob to speak</h2>
+      <p data-t="speak.text">Bob speaks on generosity and workplace culture.</p>
+      <a class="btn primary" data-link="booking" data-t="speak.button" href="#">See speaking and booking</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap row">
-    <p>The Generous RIA Live is hosted by Bob DePasquale, The Generosity Guy, and powered by OmegaFP.</p>
-    <p>Wednesdays at noon ET on LinkedIn Live</p>
+    <p data-t="footer.line">The Generous RIA Live is hosted by Bob DePasquale, The Generosity Guy, and powered by OmegaFP.</p>
+    <p data-t="footer.time">Wednesdays at noon ET on LinkedIn Live</p>
   </div>
 </footer>
 
@@ -271,7 +291,11 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
 <script>
 (function () {
   var S = window.SITE || {};
-  var L = S.links || {};
+  var L = {};
+  Object.keys(S.links || {}).forEach(function (k) { L[k] = S.links[k]; });
+  /* Wording from the sheet's text tab. A blank cell keeps the wording built into this page. */
+  var T = {};
+  function t(k, fallback) { return T[k] || fallback; }
 
   function safe(u) { return /^(https?:\/\/|mailto:)/i.test(u || '') ? u : ''; }
   function el(tag, cls, text) {
@@ -301,11 +325,12 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     var box = document.getElementById('next');
     var reg = document.getElementById('hero-register');
     box.textContent = '';
+    reg.hidden = true;
     if (next) {
       var f = fmtDate(next.date);
       box.appendChild(el('p', 'eyebrow', 'Next episode'));
       var w = el('p', 'when', f.long || next.date);
-      w.appendChild(el('small', '', 'Noon ET · About 30 minutes · Free on LinkedIn Live'));
+      w.appendChild(el('small', '', t('next.details', 'Noon ET · About 30 minutes · Free on LinkedIn Live')));
       box.appendChild(w);
       box.appendChild(el('h3', '', next.title));
       if (next.blurb) { box.appendChild(el('p', '', next.blurb)); }
@@ -319,18 +344,18 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
       }
     } else {
       box.appendChild(el('p', 'eyebrow', 'Coming soon'));
-      var w2 = el('p', 'when', 'Episode one');
+      var w2 = el('p', 'when', t('soon.big', 'Episode one'));
       w2.appendChild(el('small', '', 'Wednesdays at noon ET on LinkedIn Live'));
       box.appendChild(w2);
-      box.appendChild(el('h3', '', 'We are lining up the first conversations'));
-      box.appendChild(el('p', '', 'The date is announced here and in the Friday email first.'));
+      box.appendChild(el('h3', '', t('soon.title', 'We are lining up the first conversations')));
+      box.appendChild(el('p', '', t('soon.text', 'The date is announced here and in the Friday email first.')));
       var reg2 = safe(L.register);
       if (reg2) {
         var b2 = el('a', 'btn primary', 'Register on LinkedIn');
         setLink(b2, reg2);
         box.appendChild(b2);
       } else {
-        var fe = el('a', 'btn primary', 'Get the Friday email');
+        var fe = el('a', 'btn primary', t('email.button', 'Get the Friday email'));
         if (setLink(fe, L.fridayEmail)) { box.appendChild(fe); }
       }
     }
@@ -431,17 +456,72 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     return rows;
   }
 
+  var current = [];
   function render(list) {
+    current = list;
     var next = null;
     for (var i = 0; i < list.length; i++) { if (list[i].status === 'next') { next = list[i]; break; } }
     renderNext(next);
     renderEpisodes(list);
   }
 
-  document.querySelectorAll('[data-link]').forEach(function (a) { setLink(a, L[a.getAttribute('data-link')]); });
-  document.querySelectorAll('[data-needs]').forEach(function (b) { b.hidden = !safe(L[b.getAttribute('data-needs')]); });
-  document.getElementById('doors-empty').hidden = Array.prototype.some.call(document.querySelectorAll('#doors .door'), function (d) { return !d.hidden; });
-  document.querySelector('.note a').hidden = !safe(L.calendar);
+  function applyLinks() {
+    document.querySelectorAll('[data-link]').forEach(function (a) { setLink(a, L[a.getAttribute('data-link')]); });
+    document.querySelectorAll('[data-needs]').forEach(function (b) { b.hidden = !safe(L[b.getAttribute('data-needs')]); });
+    document.getElementById('doors-empty').hidden = Array.prototype.some.call(document.querySelectorAll('#doors .door'), function (d) { return !d.hidden; });
+    var pod = document.getElementById('podcast');
+    if (safe(L.podcast)) { setLink(pod, L.podcast); pod.classList.remove('soon'); }
+  }
+
+  /* A Google Drive share link is not a picture address, so turn it into one. */
+  function photoUrl(u) {
+    var m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/.exec(u || '');
+    return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w600' : safe(u);
+  }
+  function renderGuest() {
+    var name = t('guest.name', '');
+    document.getElementById('guest').hidden = !name;
+    if (!name) { return; }
+    document.getElementById('guest-name').textContent = name;
+    ['role', 'bio'].forEach(function (k) {
+      var e = document.getElementById('guest-' + k);
+      e.textContent = t('guest.' + k, '');
+      e.hidden = !e.textContent;
+    });
+    var img = document.getElementById('guest-photo');
+    var src = photoUrl(t('guest.photo', ''));
+    img.hidden = !src;
+    img.onerror = function () { img.hidden = true; };
+    if (src) { img.alt = name; img.src = src; }
+    setLink(document.getElementById('guest-link'), t('guest.link', ''));
+  }
+
+  var linkKeys = { register: 'register', scheduler: 'scheduler', interest: 'interestForm', suggest: 'suggestForm', youtube: 'youtube', shownotes: 'showNotes', newsletter: 'liNewsletter', podcast: 'podcast', email: 'fridayEmail', calendar: 'calendar', booking: 'booking' };
+  function applyText() {
+    Object.keys(linkKeys).forEach(function (k) { if (T['link.' + k]) { L[linkKeys[k]] = T['link.' + k]; } });
+    document.querySelectorAll('[data-t]').forEach(function (e) {
+      var v = T[e.getAttribute('data-t')];
+      if (v) { e.textContent = v; }
+    });
+    var h = T['top.headline'];
+    if (h) {
+      var head = document.getElementById('headline');
+      var live = / Live$/.test(h);
+      head.textContent = live ? h.slice(0, -4) : h;
+      if (live) { head.appendChild(el('em', '', 'Live')); }
+    }
+    var who = (T['join.who'] || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (who.length) {
+      var list = document.getElementById('who');
+      list.textContent = '';
+      who.forEach(function (w) { list.appendChild(el('li', '', w)); });
+    }
+    applyLinks();
+    renderGuest();
+    render(current);
+  }
+
+  applyLinks();
 
   var clips = S.highlights || [];
   var quotes = S.quotes || [];
@@ -457,6 +537,14 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
       .then(function (t) { var rows = parseCSV(t); if (rows.length > 1) { done(rows.slice(1)); } })
       .catch(function () {});
   }
+  loadSheet(sheets.text, function (rows) {
+    rows.forEach(function (r) {
+      var k = (r[0] || '').trim();
+      var v = (r[2] || '').trim();
+      if (k && v) { T[k] = v; }
+    });
+    applyText();
+  });
   loadSheet(sheets.episodes, function (rows) {
     var list = rows.map(function (r) {
       return { date: (r[0] || '').trim(), title: (r[1] || '').trim(), blurb: (r[2] || '').trim(), status: (r[3] || 'soon').trim().toLowerCase(), link: (r[4] || '').trim() };
