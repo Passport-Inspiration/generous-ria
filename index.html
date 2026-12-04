@@ -80,12 +80,19 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .spot .bio { margin-top: 14px; white-space: pre-line; }
 .spot .btn { margin-top: 22px; }
 
-.segs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 32px; }
+.segs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+@media (max-width: 700px) { .segs { grid-template-columns: minmax(0, 1fr); } }
 .seg { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
 .seg h3 { font-size: 20px; }
 .seg p { color: var(--muted); font-size: 15px; margin-top: 8px; }
-.seg i { display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--blue); margin-bottom: 16px; }
-.seg:nth-child(odd) i { background: var(--accent); }
+.seg i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font-style: normal; font-weight: 700; font-size: 15px; margin-bottom: 16px; }
+
+.host { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+.host img { width: 220px; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.host > div { flex: 1 1 280px; }
+.host .role { margin-top: 6px; font-weight: 600; color: var(--blue-text); }
+.host .bio { margin-top: 14px; max-width: 58ch; }
+.host .btn { margin-top: 22px; }
 
 .eps { margin-top: 28px; border-top: 1px solid var(--line); }
 .ep { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-block: 18px; border-bottom: 1px solid var(--line); }
@@ -118,6 +125,7 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .door h3 { font-size: 22px; }
 .door p { color: var(--muted-on-panel); font-size: 15px; flex: 1; }
 .door .btn { align-self: flex-start; }
+.door .opening { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.4); color: var(--muted-on-panel); }
 .door .btn.ghost { color: var(--on-panel); }
 
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 30px; }
@@ -134,7 +142,9 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .speak p { margin: 12px auto 22px; max-width: 54ch; color: var(--muted); }
 
 footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
-footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+footer .sponsor { margin: 0; }
+footer .sponsor img { width: 130px; padding: 8px 10px; }
 
 @media (max-width: 820px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 24px 48px; }
@@ -193,13 +203,12 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
   <section class="band alt" id="format">
     <div class="wrap">
       <p class="eyebrow" data-t="format.eyebrow">The format</p>
-      <h2 data-t="format.heading">About thirty minutes, four parts</h2>
+      <h2 data-t="format.heading">About thirty minutes, three parts</h2>
       <p class="lede" style="margin-top:14px" data-t="format.intro">Short enough to fit the middle of a Wednesday, specific enough to use the same afternoon.</p>
       <div class="segs">
-        <div class="seg"><i></i><h3 data-t="format.1.title">The Generosity Report</h3><p data-t="format.1.text">One headline, seen through a culture lens.</p></div>
-        <div class="seg"><i></i><h3 data-t="format.2.title">Time Given Back</h3><p data-t="format.2.text">A practical look at giving time back to your team. Powered by OmegaFP.</p></div>
-        <div class="seg"><i></i><h3 data-t="format.3.title">Live Q&amp;A</h3><p data-t="format.3.text">Ask your question in the comments.</p></div>
-        <div class="seg"><i></i><h3 data-t="format.4.title">The Generous Act</h3><p data-t="format.4.text">One challenge for your firm to try this week.</p></div>
+        <div class="seg"><i>1</i><h3 data-t="format.1.title">The Generosity Report</h3><p data-t="format.1.text">One headline, seen through a culture lens.</p></div>
+        <div class="seg"><i>2</i><h3 data-t="format.2.title">Guest conversation</h3><p data-t="format.2.text">This week's topic with our guest.</p></div>
+        <div class="seg"><i>3</i><h3 data-t="format.3.title">Live Q&amp;A</h3><p data-t="format.3.text">Ask your question in the comments.</p></div>
       </div>
     </div>
   </section>
@@ -213,7 +222,20 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     </div>
   </section>
 
-  <section class="band alt" id="highlights" hidden>
+  <section class="band alt" id="host">
+    <div class="wrap host">
+      <img src="assets/bob.jpg" alt="Bob DePasquale">
+      <div>
+        <p class="eyebrow" data-t="host.eyebrow">Your host</p>
+        <h2 data-t="host.name">Bob DePasquale</h2>
+        <p class="role" data-t="host.role">The Generosity Guy</p>
+        <p class="bio" data-t="host.bio">Bob speaks on generosity and workplace culture and wrote Personal Finance in a Public World. On the show, he talks with the people who shape how advisory firms run and how their teams feel.</p>
+        <a class="btn ghost" data-link="linkedin" data-t="host.button" href="#">Connect with Bob</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="highlights" hidden>
     <div class="wrap">
       <div id="clips-wrap" hidden>
         <p class="eyebrow">Highlights</p>
@@ -242,18 +264,19 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
           <p data-t="join.1.text">Pick a Wednesday that works, as far ahead as you like. Your confirmation has a short form to fill in.</p>
           <a class="btn primary" data-link="scheduler" data-t="join.1.button" href="#">Pick your Wednesday</a>
         </div>
-        <div class="door" data-needs="interestForm">
+        <div class="door">
           <h3 data-t="join.2.title">You'd like to join us</h3>
           <p data-t="join.2.text">Tell us a little about you and what you'd like to talk about. Bob reads every note and replies personally.</p>
-          <a class="btn ghost" data-link="interestForm" data-t="join.2.button" href="#">Start a conversation</a>
+          <a class="btn ghost" data-link="interestForm" data-t="join.2.button" href="#">Apply to be a guest</a>
+          <span class="opening" data-soon="interestForm">Opening soon</span>
         </div>
-        <div class="door" data-needs="suggestForm">
+        <div class="door">
           <h3 data-t="join.3.title">Someone should be here</h3>
           <p data-t="join.3.text">Know a leader with a story our audience would learn from? Send us their name.</p>
-          <a class="btn ghost" data-link="suggestForm" data-t="join.3.button" href="#">Suggest a guest</a>
+          <a class="btn ghost" data-link="suggestForm" data-t="join.3.button" href="#">Recommend a guest</a>
+          <span class="opening" data-soon="suggestForm">Opening soon</span>
         </div>
       </div>
-      <p class="lede" id="doors-empty" data-t="join.closed" hidden style="margin-top:30px">Guest conversations open soon. Join the Friday email below to hear first.</p>
     </div>
   </section>
 
@@ -288,10 +311,12 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
 </main>
 
 <footer>
-  <div class="wrap"><p class="sponsor"><span>Powered by</span><img src="assets/omegafp-logo.png" alt="OmegaFP"></p></div>
   <div class="wrap row">
-    <p data-t="footer.line">The Generous RIA Live is hosted by Bob DePasquale, The Generosity Guy, and powered by OmegaFP.</p>
-    <p data-t="footer.time">Wednesdays at noon ET on LinkedIn Live</p>
+    <div>
+      <p data-t="footer.line">The Generous RIA Live is hosted by Bob DePasquale, The Generosity Guy.</p>
+      <p data-t="footer.time">Wednesdays at noon ET on LinkedIn Live</p>
+    </div>
+    <p class="sponsor"><span>Powered by</span><img src="assets/omegafp-logo.png" alt="OmegaFP"></p>
   </div>
 </footer>
 
@@ -481,7 +506,8 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
   function applyLinks() {
     document.querySelectorAll('[data-link]').forEach(function (a) { setLink(a, L[a.getAttribute('data-link')]); });
     document.querySelectorAll('[data-needs]').forEach(function (b) { b.hidden = !safe(L[b.getAttribute('data-needs')]); });
-    document.getElementById('doors-empty').hidden = Array.prototype.some.call(document.querySelectorAll('#doors .door'), function (d) { return !d.hidden; });
+    /* "Opening soon" stands in for a form button until its link is filled in. */
+    document.querySelectorAll('[data-soon]').forEach(function (s) { s.hidden = !!safe(L[s.getAttribute('data-soon')]); });
     var pod = document.getElementById('podcast');
     if (safe(L.podcast)) { setLink(pod, L.podcast); pod.classList.remove('soon'); }
   }
@@ -536,7 +562,7 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     setLink(document.getElementById('guest-link'), t('guest.link', ''));
   }
 
-  var linkKeys = { register: 'register', scheduler: 'scheduler', interest: 'interestForm', suggest: 'suggestForm', youtube: 'youtube', shownotes: 'showNotes', newsletter: 'liNewsletter', podcast: 'podcast', email: 'fridayEmail', calendar: 'calendar', booking: 'booking' };
+  var linkKeys = { register: 'register', scheduler: 'scheduler', interest: 'interestForm', suggest: 'suggestForm', youtube: 'youtube', shownotes: 'showNotes', newsletter: 'liNewsletter', podcast: 'podcast', email: 'fridayEmail', calendar: 'calendar', booking: 'booking', linkedin: 'linkedin' };
   function applyText() {
     Object.keys(linkKeys).forEach(function (k) { if (T['link.' + k]) { L[linkKeys[k]] = T['link.' + k]; } });
     document.querySelectorAll('[data-t]').forEach(function (e) {

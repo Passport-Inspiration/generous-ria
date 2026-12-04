@@ -14,7 +14,8 @@ window.SITE = {
     liNewsletter: "",   // The Generous RIA newsletter on LinkedIn
     fridayEmail:  "",   // sign-up page for the Friday email, made for show visitors
     calendar:     "",   // link that adds the show to a calendar
-    booking:      ""    // Bob's "book me to speak" page
+    booking:      "",   // Bob's "book me to speak" page
+    linkedin:     "https://www.linkedin.com/in/bobdepasquale/"   // Bob's profile: the host button, and the guest buttons until forms exist
   },
 
   /* Optional: one Google Sheet with three tabs, each published as CSV
