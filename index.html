@@ -64,6 +64,12 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .next h3 { font-size: 22px; margin-top: 22px; }
 .next p { color: var(--muted-on-panel); margin-top: 10px; font-size: 16px; }
 .next .btn { margin-top: 22px; }
+/* The next episode's guest, inside the card so it is clear which date they belong to. */
+.who { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+.who img { width: 84px; height: 84px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+.who b { display: block; font-family: var(--font-display); font-size: 21px; line-height: 1.2; }
+.who span, .who a { display: block; font-size: 14px; margin-top: 3px; color: var(--muted-on-panel); }
+.next .who + h3 { margin-top: 20px; }
 
 .spot { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
 .sponsor { display: flex; align-items: center; gap: 12px; margin-top: 14px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
@@ -336,6 +342,8 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
       var w = el('p', 'when', f.long || next.date);
       w.appendChild(el('small', '', t('next.details', 'Noon ET · About 30 minutes · Free on LinkedIn Live')));
       box.appendChild(w);
+      var who = guestBlock();
+      if (who) { box.appendChild(who); }
       box.appendChild(el('h3', '', next.title));
       if (next.blurb) { box.appendChild(el('p', '', next.blurb)); }
       var url = safe(next.link) || safe(L.register);
@@ -467,6 +475,7 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     for (var i = 0; i < list.length; i++) { if (list[i].status === 'next') { next = list[i]; break; } }
     renderNext(next);
     renderEpisodes(list);
+    renderGuest();
   }
 
   function applyLinks() {
@@ -482,10 +491,37 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     var m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/.exec(u || '');
     return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w600' : safe(u);
   }
+  function guestBlock() {
+    var name = t('guest.name', '');
+    if (!name) { return null; }
+    var who = el('div', 'who');
+    var src = photoUrl(t('guest.photo', ''));
+    if (src) {
+      var img = el('img');
+      img.id = 'next-photo';
+      img.alt = '';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () { img.remove(); };
+      img.src = src;
+      who.appendChild(img);
+    }
+    var info = el('div');
+    info.appendChild(el('b', '', name));
+    if (t('guest.role', '')) { info.appendChild(el('span', '', t('guest.role', ''))); }
+    var a = el('a', '', t('guest.button', 'Connect with the guest'));
+    if (setLink(a, t('guest.link', ''))) { info.appendChild(a); }
+    who.appendChild(info);
+    return who;
+  }
+  /* The longer section under the top only appears when there is a bio to read. */
   function renderGuest() {
     var name = t('guest.name', '');
-    document.getElementById('guest').hidden = !name;
-    if (!name) { return; }
+    var show = !!(name && t('guest.bio', ''));
+    document.getElementById('guest').hidden = !show;
+    if (!show) { return; }
+    var next = current.filter(function (e) { return e.status === 'next'; })[0];
+    var when = next ? fmtDate(next.date).long : '';
+    document.querySelector('#guest .eyebrow').textContent = t('guest.eyebrow', 'Meet the guest') + (when ? ' · ' + when : '');
     document.getElementById('guest-name').textContent = name;
     ['role', 'bio'].forEach(function (k) {
       var e = document.getElementById('guest-' + k);
@@ -521,7 +557,6 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
       who.forEach(function (w) { list.appendChild(el('li', '', w)); });
     }
     applyLinks();
-    renderGuest();
     render(current);
   }
 
@@ -547,7 +582,7 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
   function show(visible) { waiting.forEach(function (e) { e.style.visibility = visible ? '' : 'hidden'; }); }
   function reveal() { show(true); }
   if (safe(sheets.episodes)) { show(false); setTimeout(reveal, 8000); }
-  loadSheet(sheets.text, function (rows) {
+  var textReady = loadSheet(sheets.text, function (rows) {
     rows.forEach(function (r) {
       var k = (r[0] || '').trim();
       var v = (r[2] || '').trim();
@@ -555,12 +590,14 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     });
     applyText();
   });
-  (loadSheet(sheets.episodes, function (rows) {
+  var episodesReady = loadSheet(sheets.episodes, function (rows) {
     var list = rows.map(function (r) {
       return { date: (r[0] || '').trim(), title: (r[1] || '').trim(), blurb: (r[2] || '').trim(), status: (r[3] || 'soon').trim().toLowerCase(), link: (r[4] || '').trim() };
     }).filter(function (e) { return e.date || e.title; });
     if (list.length) { render(list); }
-  }) || Promise.resolve()).then(reveal);
+  });
+  /* Wait for both, so the card appears once, already showing its guest. */
+  Promise.all([textReady, episodesReady]).then(reveal);
   loadSheet(sheets.highlights, function (rows) {
     clips = rows.map(function (r) { return { title: (r[0] || '').trim(), blurb: (r[1] || '').trim(), link: (r[2] || '').trim() }; });
     renderHighlights(clips, quotes);
