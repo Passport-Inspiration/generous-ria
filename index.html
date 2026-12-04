@@ -103,7 +103,6 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .host h3 { font-size: 20px; }
 .host .role { font-size: 14px; font-weight: 600; color: var(--blue-text); }
 .host .bio { margin-top: 8px; font-size: 15px; color: var(--muted); max-width: 68ch; }
-.host .more { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--blue-text); }
 @media (max-width: 480px) { .host { gap: 14px; } .host img { width: 64px; height: 64px; } }
 
 .eps { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -130,8 +129,10 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 
 .guests { background: var(--panel); color: var(--on-panel); }
 .guests .eyebrow, .guests .lede { color: var(--muted-on-panel); }
-.fit { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
-.fit li { font-size: 14px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 5px 13px; color: var(--muted-on-panel); }
+.fit-label { margin-top: 26px; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.fit { margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px 28px; list-style: none; padding: 0; }
+.fit li { position: relative; padding-left: 18px; font-size: 16px; color: var(--muted-on-panel); }
+.fit li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 34px; }
 .door { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .door h3 { font-size: 22px; }
@@ -146,12 +147,10 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .link h3 { font-size: 19px; }
 .link p { color: var(--muted); font-size: 15px; margin-top: 6px; }
 .link.soon { opacity: 0.6; }
+.link svg { display: block; width: 38px; height: 38px; margin-bottom: 14px; }
 .sub-box { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
 .sub-box h3 { font-size: 26px; }
 .sub-box p { color: var(--muted); margin-top: 8px; font-size: 16px; max-width: 52ch; }
-
-.speak { text-align: center; }
-.speak p { margin: 12px auto 22px; max-width: 54ch; color: var(--muted); }
 
 footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
 footer .row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -165,9 +164,17 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
   .ep { grid-template-columns: 72px minmax(0, 1fr); }
   .ep .tag { grid-column: 2; justify-self: start; }
 }
+.textlink { display: inline-block; margin-top: 8px; font-weight: 600; text-decoration: none; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; }
+.textlink::after { content: "→"; display: inline-block; margin-left: 6px; }
+.textlink:hover, .textlink:focus-visible { background-size: 100% 2px; }
+.host .textlink { font-size: 15px; color: var(--blue-text); margin-right: 26px; }
+.who a.textlink { display: inline-block; color: var(--on-panel); }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .link { transition: transform 0.15s ease, border-color 0.15s ease; }
   .btn:hover { transform: translateY(-1px); }
+  .textlink { transition: background-size 0.25s ease; }
+  .textlink::after { transition: transform 0.25s ease; }
+  .textlink:hover::after, .textlink:focus-visible::after { transform: translateX(5px); }
 }
 </style>
 </head>
@@ -214,7 +221,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
 
   <section class="band alt" id="format">
     <div class="wrap">
-      <p class="eyebrow" data-t="format.eyebrow">The format</p>
+      <p class="eyebrow" data-t="format.eyebrow">The show</p>
       <h2 data-t="format.heading">About thirty minutes, three parts</h2>
       <p class="lede" style="margin-top:14px" data-t="format.intro">Short enough to fit the middle of a Wednesday, specific enough to use the same afternoon.</p>
       <div class="segs">
@@ -229,7 +236,8 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
           <h3 data-t="host.name">Bob DePasquale</h3>
           <p class="role" data-t="host.role">The Generosity Guy</p>
           <p class="bio" data-t="host.bio">Bob speaks on generosity and workplace culture and wrote Personal Finance in a Public World. On the show, he talks with the people who shape how advisory firms run and how their teams feel.</p>
-          <a class="more" data-link="linkedin" data-t="host.button" href="#">Connect with Bob</a>
+          <a class="textlink" data-link="linkedin" data-t="host.button" href="#">Connect with Bob</a>
+          <a class="textlink" data-link="booking" data-t="speak.button" href="#">Book Bob to speak</a>
         </div>
       </div>
     </div>
@@ -237,7 +245,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
 
   <section class="band" id="upcoming">
     <div class="wrap">
-      <p class="eyebrow" data-t="calendar.eyebrow">Calendar</p>
+      <p class="eyebrow" data-t="calendar.eyebrow">Schedule</p>
       <h2 data-t="calendar.heading">Upcoming Wednesdays</h2>
       <div class="eps" id="eps"></div>
       <p class="note"><span data-t="calendar.note">Guests are listed here once they confirm.</span> <a data-link="calendar" href="#">Add the show calendar to yours</a></p>
@@ -261,9 +269,10 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
 
   <section class="band guests" id="guests">
     <div class="wrap">
-      <p class="eyebrow" data-t="join.eyebrow">Join the conversation</p>
+      <p class="eyebrow" data-t="join.eyebrow">Be a guest</p>
       <h2 data-t="join.heading">Come talk with us</h2>
       <p class="lede" style="margin-top:14px" data-t="join.intro">We talk with the people who shape how advisory firms run and how their teams feel.</p>
+      <p class="fit-label" data-t="join.who.label">Who we talk with</p>
       <ul class="fit" id="who" aria-label="Who we talk with">
         <li>Firm owners</li><li>COOs and operations leads</li><li>Culture, HR and talent leaders</li><li>Consultants</li><li>Conference and study-group organizers</li>
       </ul>
@@ -294,10 +303,10 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
       <p class="eyebrow" data-t="keepup.eyebrow">Follow</p>
       <h2 data-t="keepup.heading">Watch, read, subscribe</h2>
       <div class="links">
-        <a class="link" data-link="youtube" href="#"><h3 data-t="youtube.title">Replays on YouTube</h3><p data-t="youtube.text">Every episode, after it airs.</p></a>
+        <a class="link" data-link="youtube" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.2 3.6z"/></svg><h3 data-t="youtube.title">Replays on YouTube</h3><p data-t="youtube.text">Every episode, after it airs.</p></a>
         <a class="link" data-link="showNotes" href="#"><h3 data-t="shownotes.title">Show notes</h3><p data-t="shownotes.text">Takeaways, links and the week's Generous Act.</p></a>
-        <a class="link" data-link="liNewsletter" href="#"><h3 data-t="newsletter.title">The show on LinkedIn</h3><p data-t="newsletter.text">Subscribe for the recap and next week's link.</p></a>
-        <a class="link soon" id="podcast"><h3 data-t="podcast.title">Podcast feeds</h3><p data-t="podcast.text">Coming. Apple Podcasts and Spotify.</p></a>
+        <a class="link" data-link="liNewsletter" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3.5" fill="#0A66C2"/><path fill="#FFFFFF" d="M4.2 9.2h3.1v10.2H4.2zM5.75 4.3a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM9.4 9.2h3v1.4c.4-.8 1.5-1.65 3.05-1.65 3.2 0 3.8 2.1 3.8 4.85v5.6h-3.1v-4.95c0-1.2 0-2.7-1.65-2.7s-1.9 1.3-1.9 2.6v5.05H9.4z"/></svg><h3 data-t="newsletter.title">The show on LinkedIn</h3><p data-t="newsletter.text">Subscribe for the recap and next week's link.</p></a>
+        <a class="link soon" id="podcast"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF6719" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><h3 data-t="podcast.title">Podcast feeds</h3><p data-t="podcast.text">Coming. Apple Podcasts and Spotify.</p></a>
       </div>
       <div class="sub-box" id="subscribe" data-needs="fridayEmail">
         <div>
@@ -309,14 +318,6 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
     </div>
   </section>
 
-  <section class="band alt speak" id="speak" data-needs="booking">
-    <div class="wrap">
-      <p class="eyebrow" data-t="speak.eyebrow">Hosting an event?</p>
-      <h2 data-t="speak.heading">Book Bob to speak</h2>
-      <p data-t="speak.text">Bob speaks on generosity and workplace culture.</p>
-      <a class="btn primary" data-link="booking" data-t="speak.button" href="#">See speaking and booking</a>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -543,7 +544,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
     var info = el('div');
     info.appendChild(el('b', '', name));
     if (t('guest.role', '')) { info.appendChild(el('span', '', t('guest.role', ''))); }
-    var a = el('a', '', t('guest.button', 'Connect with the guest'));
+    var a = el('a', 'textlink', t('guest.button', 'Connect with the guest'));
     if (setLink(a, t('guest.link', ''))) { info.appendChild(a); }
     who.appendChild(info);
     return who;
