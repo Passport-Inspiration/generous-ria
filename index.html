@@ -537,10 +537,16 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
   function loadSheet(url, done) {
     url = safe(url);
     if (!url) { return; }
-    fetch(url).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+    return fetch(url).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
       .then(function (t) { var rows = parseCSV(t); if (rows.length > 1) { done(rows.slice(1)); } })
       .catch(function () {});
   }
+  /* Keep the next-episode box and the calendar blank (same space) until the sheet answers,
+     so "Coming soon" does not flash first. They show anyway after 8 seconds. */
+  var waiting = [document.getElementById('next'), document.getElementById('eps')];
+  function show(visible) { waiting.forEach(function (e) { e.style.visibility = visible ? '' : 'hidden'; }); }
+  function reveal() { show(true); }
+  if (safe(sheets.episodes)) { show(false); setTimeout(reveal, 8000); }
   loadSheet(sheets.text, function (rows) {
     rows.forEach(function (r) {
       var k = (r[0] || '').trim();
@@ -549,12 +555,12 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     });
     applyText();
   });
-  loadSheet(sheets.episodes, function (rows) {
+  (loadSheet(sheets.episodes, function (rows) {
     var list = rows.map(function (r) {
       return { date: (r[0] || '').trim(), title: (r[1] || '').trim(), blurb: (r[2] || '').trim(), status: (r[3] || 'soon').trim().toLowerCase(), link: (r[4] || '').trim() };
     }).filter(function (e) { return e.date || e.title; });
     if (list.length) { render(list); }
-  });
+  }) || Promise.resolve()).then(reveal);
   loadSheet(sheets.highlights, function (rows) {
     clips = rows.map(function (r) { return { title: (r[0] || '').trim(), blurb: (r[1] || '').trim(), link: (r[2] || '').trim() }; });
     renderHighlights(clips, quotes);
