@@ -11,6 +11,7 @@ window.SITE = {
     suggestForm:  "",   // form for "suggest a guest"
     youtube:      "",   // YouTube replays
     showNotes:    "",   // show notes
+    notify:       "",   // sign up to be notified (top button until the register link exists)
     liNewsletter: "",   // The Generous RIA newsletter on LinkedIn
     fridayEmail:  "",   // sign-up page for the Friday email, made for show visitors
     calendar:     "",   // link that adds the show to a calendar

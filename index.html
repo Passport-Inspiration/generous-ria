@@ -78,6 +78,8 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 
 .spot { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
 .sponsor { display: flex; align-items: center; gap: 12px; margin-top: 14px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+/* Once there is an event to register for, the notify button steps aside. */
+#hero-register:not([hidden]) + .btn.ghost { display: none; }
 #hero-register[hidden] + .btn.ghost { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .sponsor a { display: block; border-radius: 10px; }
 .sponsor img { display: block; width: 168px; height: auto; background: #FFFFFF; padding: 10px 12px; border-radius: 10px; }
@@ -189,7 +191,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
       <p class="lede" data-t="top.intro">A weekly conversation for leaders of independent advisory firms and the people who work with them, about culture, clients and the modern firm.</p>
       <div class="cta-row">
         <a class="btn primary" id="hero-register" href="#" hidden></a>
-        <a class="btn ghost" data-link="liNewsletter" data-t="newsletter.button" href="#" hidden>Follow the show on LinkedIn</a>
+        <a class="btn ghost" data-link="notify" data-t="notify.button" href="#" hidden>Sign up to be notified</a>
       </div>
       <p class="byline" data-t="top.byline">Hosted by Bob DePasquale, The Generosity Guy</p>
       <p class="sponsor"><span>Powered by</span><a href="https://www.omegafp.com/" target="_blank" rel="noopener"><img src="assets/omegafp-logo.png" alt="OmegaFP"></a></p>
@@ -399,8 +401,8 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
         setLink(b2, reg2);
         box.appendChild(b2);
       } else {
-        var nl = el('a', 'btn primary', t('newsletter.button', 'Follow the show on LinkedIn'));
-        if (setLink(nl, L.liNewsletter)) { box.appendChild(nl); }
+        var nb = el('a', 'btn primary', t('notify.button', 'Sign up to be notified'));
+        if (setLink(nb, L.notify)) { box.appendChild(nb); }
       }
     }
   }
@@ -569,7 +571,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
     setLink(document.getElementById('guest-link'), t('guest.link', ''));
   }
 
-  var linkKeys = { register: 'register', scheduler: 'scheduler', interest: 'interestForm', suggest: 'suggestForm', youtube: 'youtube', shownotes: 'showNotes', newsletter: 'liNewsletter', podcast: 'podcast', email: 'fridayEmail', calendar: 'calendar', booking: 'booking', linkedin: 'linkedin' };
+  var linkKeys = { register: 'register', scheduler: 'scheduler', interest: 'interestForm', suggest: 'suggestForm', youtube: 'youtube', shownotes: 'showNotes', newsletter: 'liNewsletter', podcast: 'podcast', email: 'fridayEmail', notify: 'notify', calendar: 'calendar', booking: 'booking', linkedin: 'linkedin' };
   function applyText() {
     Object.keys(linkKeys).forEach(function (k) { if (T['link.' + k]) { L[linkKeys[k]] = T['link.' + k]; } });
     document.querySelectorAll('[data-t]').forEach(function (e) {
