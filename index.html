@@ -73,7 +73,9 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 
 .spot { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
 .sponsor { display: flex; align-items: center; gap: 12px; margin-top: 14px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
-.sponsor img { width: 168px; height: auto; background: #FFFFFF; padding: 10px 12px; border-radius: 10px; }
+#hero-register[hidden] + .btn.ghost { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sponsor a { display: block; border-radius: 10px; }
+.sponsor img { display: block; width: 168px; height: auto; background: #FFFFFF; padding: 10px 12px; border-radius: 10px; }
 .spot img { object-position: center 20%; width: 220px; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); }
 .spot > div { flex: 1 1 280px; }
 .spot .role { margin-top: 6px; font-weight: 600; color: var(--blue-text); }
@@ -185,7 +187,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
         <a class="btn ghost" data-link="fridayEmail" data-t="email.button" href="#">Get the Friday email</a>
       </div>
       <p class="byline" data-t="top.byline">Hosted by Bob DePasquale, The Generosity Guy</p>
-      <p class="sponsor"><span>Powered by</span><img src="assets/omegafp-logo.png" alt="OmegaFP"></p>
+      <p class="sponsor"><span>Powered by</span><a href="https://www.omegafp.com/" target="_blank" rel="noopener"><img src="assets/omegafp-logo.png" alt="OmegaFP"></a></p>
     </div>
     <aside class="next" id="next" aria-label="Next episode"></aside>
   </section>
@@ -316,7 +318,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
       <p data-t="footer.line">The Generous RIA Live is hosted by Bob DePasquale, The Generosity Guy.</p>
       <p data-t="footer.time">Wednesdays at noon ET on LinkedIn Live</p>
     </div>
-    <p class="sponsor"><span>Powered by</span><img src="assets/omegafp-logo.png" alt="OmegaFP"></p>
+    <p class="sponsor"><span>Powered by</span><a href="https://www.omegafp.com/" target="_blank" rel="noopener"><img src="assets/omegafp-logo.png" alt="OmegaFP"></a></p>
   </div>
 </footer>
 
