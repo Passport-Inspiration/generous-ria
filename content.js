@@ -29,7 +29,7 @@ window.SITE = {
        Quotes:     text, who   (only quotes the guest has OK'd in writing)
      Published tabs are effectively public: only put rows you'd print on the page. */
   sheets: {
-    text:       "",   // "Site - Text" tab: all page wording, links and the guest spotlight (wins over the links above)
+    text:       "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPpijCrsUQP64yiBjkcoqMiXYBs44j37x84xkNyIleVbZxNsYsGxJbzGTyea_G-iV3InXH-rFX_YqQ/pub?gid=2004&single=true&output=csv",   // "Site - Text" tab: all page wording, links and the guest spotlight (wins over the links above)
     episodes:   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPpijCrsUQP64yiBjkcoqMiXYBs44j37x84xkNyIleVbZxNsYsGxJbzGTyea_G-iV3InXH-rFX_YqQ/pub?gid=2001&single=true&output=csv",
     highlights: "",
     quotes:     ""
