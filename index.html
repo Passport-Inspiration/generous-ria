@@ -87,12 +87,15 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-of
 .seg p { color: var(--muted); font-size: 15px; margin-top: 8px; }
 .seg i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font-style: normal; font-weight: 700; font-size: 15px; margin-bottom: 16px; }
 
-.host { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
-.host img { width: 220px; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
-.host > div { flex: 1 1 280px; }
-.host .role { margin-top: 6px; font-weight: 600; color: var(--blue-text); }
-.host .bio { margin-top: 14px; max-width: 58ch; }
-.host .btn { margin-top: 22px; }
+.host { display: flex; gap: 20px; align-items: flex-start; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.host img { flex: none; width: 96px; height: 96px; object-fit: cover; border-radius: 50%; }
+.host > div { min-width: 0; }
+.host .eyebrow { margin-bottom: 4px; }
+.host h3 { font-size: 20px; }
+.host .role { font-size: 14px; font-weight: 600; color: var(--blue-text); }
+.host .bio { margin-top: 8px; font-size: 15px; color: var(--muted); max-width: 68ch; }
+.host .more { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--blue-text); }
+@media (max-width: 480px) { .host { gap: 14px; } .host img { width: 64px; height: 64px; } }
 
 .eps { margin-top: 28px; border-top: 1px solid var(--line); }
 .ep { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-block: 18px; border-bottom: 1px solid var(--line); }
@@ -210,6 +213,16 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
         <div class="seg"><i>2</i><h3 data-t="format.2.title">Guest conversation</h3><p data-t="format.2.text">This week's topic with our guest.</p></div>
         <div class="seg"><i>3</i><h3 data-t="format.3.title">Live Q&amp;A</h3><p data-t="format.3.text">Ask your question in the comments.</p></div>
       </div>
+      <div class="host" id="host">
+        <img src="assets/bob.jpg" alt="Bob DePasquale">
+        <div>
+          <p class="eyebrow" data-t="host.eyebrow">Your host</p>
+          <h3 data-t="host.name">Bob DePasquale</h3>
+          <p class="role" data-t="host.role">The Generosity Guy</p>
+          <p class="bio" data-t="host.bio">Bob speaks on generosity and workplace culture and wrote Personal Finance in a Public World. On the show, he talks with the people who shape how advisory firms run and how their teams feel.</p>
+          <a class="more" data-link="linkedin" data-t="host.button" href="#">Connect with Bob</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -222,20 +235,7 @@ footer .sponsor img { width: 130px; padding: 8px 10px; }
     </div>
   </section>
 
-  <section class="band alt" id="host">
-    <div class="wrap host">
-      <img src="assets/bob.jpg" alt="Bob DePasquale">
-      <div>
-        <p class="eyebrow" data-t="host.eyebrow">Your host</p>
-        <h2 data-t="host.name">Bob DePasquale</h2>
-        <p class="role" data-t="host.role">The Generosity Guy</p>
-        <p class="bio" data-t="host.bio">Bob speaks on generosity and workplace culture and wrote Personal Finance in a Public World. On the show, he talks with the people who shape how advisory firms run and how their teams feel.</p>
-        <a class="btn ghost" data-link="linkedin" data-t="host.button" href="#">Connect with Bob</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="highlights" hidden>
+  <section class="band alt" id="highlights" hidden>
     <div class="wrap">
       <div id="clips-wrap" hidden>
         <p class="eyebrow">Highlights</p>
